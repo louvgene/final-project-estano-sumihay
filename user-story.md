@@ -1,40 +1,19 @@
-# User Stories
-<!--
-A user story describes ONE thing a user wants to do, from their point of view.
-Write 3–5 stories using this format:
+Feature: Dynamic Search and Filter
+US1: As a Barangay Resident, I want to filter resources by availability status, so that only items ready to borrow are displayed for my event or activity.
+US2: As a Barangay Resident, I want to search for resources by name, so that only matching equipment appears.
+US3: As a Barangay Resident, I want to filter resources by category, so that the catalog narrows down to equipment suited for my specific event or activity.
 
-As a [type of user], I want to [do something] so that [I get this benefit].
+Feature: Interactive Item Details
+US1: As a Barangay Resident, I want to click on an item  to view its full details, so that I know the item's condition, available quantity, and assigned staff.
+US2: As a Barangay Resident, I want to read the item's borrowing rules, so that I know the terms and requirements before requesting it.
+US3: As a Barangay Resident, I want to click a button in the details view to open the request form, so that the selected item is loaded for borrowing.
 
-Tips:
-- Give each story an ID (US1, US2...). You'll use these IDs in acceptance-criteria.md.
-- One action per story. If you see "and" in the middle, split it into two stories.
-- The "so that" part is the reason. If you can't think of one, you may not need that feature.
-- Put your most important story first. That's the one you'll build first.
+Feature: Borrow Request Form with Client-Side Validation
+US1: As a Barangay Resident, I want the form to validate my borrow and return dates before submission, so that an invalid reservation schedule cannot be submitted.
+US2: As a Barangay Resident, I want the form to check that required fields and my contact number are properly filled out, so that incomplete requests are blocked before submission.
+US3: As a Barangay Resident, I want to submit the validated borrow request form, so that my reservation is recorded for the available equipment.
 
-Example:
-US1: As a customer, I want to see today's menu with prices so that I can decide what to order.
-
-US - User Story
--->
-
-### Feature: 
-US1:
-
-US2:
-
-US3:
-
-### Feature: 
-US1:
-
-US2:
-
-US3:
-
-### Feature:
-US1:
-
-US2:
-
-US3:
-
+Feature: Admin Dashboard Request Management
+US1: As a Barangay Staff, I want to approve pending borrow requests, so that inventory counts and item statuses stay accurate when equipment is lent out.
+US2: As a Barangay Staff, I want to mark borrowed items as returned, so that inventory counts update and the equipment status changes back to available.
+US3: As a Barangay Staff, I want to view all pending and borrowed requests, so that I have a record of who currently holds the equipment.
