@@ -58,3 +58,77 @@ const makeItemImage = (id, name = "", cat = "") => {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><rect width="800" height="500" fill="${background}"/><rect x="0" y="385" width="800" height="115" fill="${accent}" opacity=".16"/><rect x="275" y="155" width="250" height="185" rx="20" fill="#ffffff" stroke="${dark}" stroke-width="6"/><path d="M350 155v-26h100v26" fill="none" stroke="${dark}" stroke-width="6"/><circle cx="400" cy="248" r="38" fill="${accent}" opacity=".25" stroke="${dark}" stroke-width="5"/></svg>`;
   return svgToDataUrl(svg);
 };
+
+/* 20 Barangay Items from Hiram Catalog */
+const defaultItems = [
+  { id: 1, name: "Blood Pressure Monitor", cat: "Medical", status: "Available", qty: 4, img: makeItemImage(1, "Blood Pressure Monitor", "Medical"), cust: "Barangay Health Center — Nurse Ana", desc: "Automatic arm-cuff blood pressure monitor for home health checkups.", rules: ["Minimum 3 days borrowing period", "Keep away from water", "Report any error readings"] },
+  { id: 2, name: "Wheelchair", cat: "Medical", status: "Available", qty: 3, img: makeItemImage(2, "Wheelchair", "Medical"), cust: "Barangay Health Center — Nurse Ana", desc: "Foldable adult wheelchair for senior citizens and persons with disability.", rules: ["Barangay residents only", "3 to 14 days borrowing period", "Leave a valid ID at the Health Center"] },
+  { id: 3, name: "Crutches", cat: "Medical", status: "Available", qty: 5, img: makeItemImage(3, "Crutches", "Medical"), cust: "Barangay Health Center — Nurse Ana", desc: "Adjustable underarm crutches with rubber tips for recovery and mobility support.", rules: ["Check rubber tips before use", "Minimum 3 days, max 14 days", "Return clean and dry"] },
+  { id: 4, name: "Speaker", cat: "Events", status: "Available", qty: 2, img: makeItemImage(4, "Speaker", "Events"), cust: "Barangay Hall — Ms. Reyes", desc: "Portable amplified speaker for barangay assemblies, meetings, and community events.", rules: ["Minimum 3 days reservation", "Return before 6:00 PM", "Keep covered if used outdoors"] },
+  { id: 5, name: "Foldable Tables", cat: "Events", status: "Available", qty: 10, img: makeItemImage(5, "Foldable Tables", "Events"), cust: "Barangay Hall — Ms. Reyes", desc: "Sturdy folding tables for gatherings, registration desks, and community meals.", rules: ["Return clean and dry", "3 to 7 days borrowing period", "Do not place hot pots directly on top"] },
+  { id: 6, name: "Mono Block Chair", cat: "Events", status: "Available", qty: 80, img: makeItemImage(6, "Mono Block Chair", "Events"), cust: "Barangay Hall — Ms. Reyes", desc: "Stackable monobloc chairs for fiestas, assemblies, and family occasions.", rules: ["Count on pickup and return", "Minimum 3 days borrowing period", "Wipe off dirt before returning"] },
+  { id: 7, name: "Tent", cat: "Events", status: "Available", qty: 4, img: makeItemImage(7, "Tent", "Events"), cust: "Barangay Hall — Ms. Reyes", desc: "Canopy tent for wakes, outdoor programs, and neighborhood events.", rules: ["Return clean, folded, and dry", "3 to 7 days borrowing period", "Borrower pays for torn canvas or bent poles"] },
+  { id: 8, name: "Ladder", cat: "Tools", status: "Under Repair", qty: 0, img: makeItemImage(8, "Ladder", "Tools"), cust: "Barangay Maintenance — Mr. Santos", desc: "Extendable utility ladder for roof inspections and minor repairs.", rules: ["Two adults needed to carry", "Minimum 3 days borrowing period", "Set up on firm, level ground"] },
+  { id: 9, name: "Hammer", cat: "Tools", status: "Available", qty: 6, img: makeItemImage(9, "Hammer", "Tools"), cust: "Barangay Maintenance — Mr. Santos", desc: "Claw hammer for carpentry, repairs, and purok maintenance tasks.", rules: ["Minimum 3 days borrowing period", "Return clean and intact"] },
+  { id: 10, name: "Wood Cutter", cat: "Tools", status: "Available", qty: 2, img: makeItemImage(10, "Wood Cutter", "Tools"), cust: "Barangay Maintenance — Mr. Santos", desc: "Power wood cutter for trimming lumber and clearing fallen branches.", rules: ["Wear safety gear during operation", "Minimum 3 days borrowing period", "Clean sawdust and debris before return"] },
+  { id: 11, name: "Keys Bolt", cat: "Tools", status: "Available", qty: 4, img: makeItemImage(11, "Keys Bolt", "Tools"), cust: "Barangay Maintenance — Mr. Santos", desc: "Bolt and key hardware kit for tightening fittings, fixtures, and equipment.", rules: ["Count all pieces on pickup and return", "Minimum 3 days borrowing period", "Keep in case when not in use"] },
+  { id: 12, name: "Basketball Ball", cat: "Sports", status: "Available", qty: 6, img: makeItemImage(12, "Basketball Ball", "Sports"), cust: "SK Council — Jun Dela Cruz", desc: "Official-size basketball for barangay court games and youth practice.", rules: ["Minimum 3 days borrowing period", "Return before 8:00 PM", "Replace if lost or damaged"] },
+  { id: 13, name: "Volleyball Ball", cat: "Sports", status: "Available", qty: 6, img: makeItemImage(13, "Volleyball Ball", "Sports"), cust: "SK Council — Jun Dela Cruz", desc: "Standard volleyball for recreational matches and community tournaments.", rules: ["Minimum 3 days borrowing period", "Return before 8:00 PM", "Replace if lost or damaged"] },
+  { id: 14, name: "Volleyball Net", cat: "Sports", status: "Available", qty: 3, img: makeItemImage(14, "Volleyball Net", "Sports"), cust: "SK Council — Jun Dela Cruz", desc: "Portable volleyball net set for court and open-area games.", rules: ["Minimum 3 days borrowing period", "Fold and tie neatly after use", "Check net lines before returning"] },
+  { id: 15, name: "Soccerball", cat: "Sports", status: "Available", qty: 5, img: makeItemImage(15, "Soccerball", "Sports"), cust: "SK Council — Jun Dela Cruz", desc: "Standard soccer ball for field games and youth sports activities.", rules: ["Minimum 3 days borrowing period", "Return before 8:00 PM", "Wipe off mud before returning"] },
+  { id: 16, name: "Portable Generator Set", cat: "Emergency", status: "Available", qty: 2, img: makeItemImage(16, "Portable Generator Set", "Emergency"), cust: "BDRRMC Office — Mr. Lim", desc: "Portable power generator for outages, relief operations, and emergency response.", rules: ["Priority for emergencies and outages", "Fuel provided by borrower", "Do not run indoors"] },
+  { id: 17, name: "Megaphone with Siren", cat: "Emergency", status: "Available", qty: 5, img: makeItemImage(17, "Megaphone with Siren", "Emergency"), cust: "BDRRMC Office — Mr. Lim", desc: "Handheld megaphone with built-in siren for advisories and evacuation alerts.", rules: ["Priority for typhoon and emergency alerts", "Return with working batteries/charge"] },
+  { id: 18, name: "Modular Evacuation Tents", cat: "Emergency", status: "Available", qty: 6, img: makeItemImage(18, "Modular Evacuation Tents", "Emergency"), cust: "BDRRMC Office — Mr. Lim", desc: "Modular shelter tents for temporary housing and disaster response.", rules: ["Dry completely before packing", "Return all poles and pegs"] },
+  { id: 19, name: "Folding Cots & Sleeping Mats", cat: "Emergency", status: "Borrowed", qty: 0, img: makeItemImage(19, "Folding Cots & Sleeping Mats", "Emergency"), cust: "BDRRMC Office — Mr. Lim", desc: "Portable folding cots and sleeping mats for evacuation centers and relief needs.", rules: ["Clean and dry before returning", "Report any torn fabric or broken frames"] },
+  { id: 20, name: "Hard Hats & Rain Gear", cat: "Emergency", status: "Available", qty: 10, img: makeItemImage(20, "Hard Hats & Rain Gear", "Emergency"), cust: "BDRRMC Office — Mr. Lim", desc: "Protective hard hats and rain gear for field response, rescue, and wet weather.", rules: ["Return clean and dry", "Check straps and seams before return"] }
+];
+
+const seedReqs = [
+  { id: 1, item: 19, qty: 4, name: "Maria Lopez", zone: "Zone 3 - Barangay ABC", phone: "09171234567", from: day(-5), to: day(-1), status: "Approved" },
+  { id: 2, item: 6, qty: 20, name: "Carlo Tan", zone: "Zone 2 - Barangay ABC", phone: "09281234567", from: day(-1), to: day(3), status: "Approved" },
+  { id: 3, item: 7, qty: 1, name: "Josefa Cruz", zone: "Zone 4 - Barangay ABC", phone: "09351234567", from: day(1), to: day(5), status: "Pending" },
+  { id: 4, item: 9, qty: 2, name: "Paolo Reyes", zone: "Zone 1 - Barangay ABC", phone: "09451234567", from: day(-7), to: day(-3), status: "Returned" }
+];
+
+const sampleResidents = [
+  { name: "Juan Dela Cruz", zone: "Zone 1 - Barangay ABC", phone: "09171234567" },
+  { name: "Maria Lopez", zone: "Zone 3 - Barangay ABC", phone: "09181112233" }
+];
+
+const normalizeItem = raw => {
+  const original = defaultItems.find(i => i.id === raw.id);
+  const name = raw.name || original?.name || "Barangay Item";
+  const cat = raw.cat || original?.cat || "Community";
+  const fallbackImg = makeItemImage(raw.id, name, cat);
+  const validImg = typeof raw.img === "string" && raw.img.startsWith("data:image/svg+xml")
+    ? raw.img
+    : fallbackImg;
+  return { ...original, ...raw, name, cat, img: validImg };
+};
+
+let items = defaultItems.map(normalizeItem);
+let reqs = seedReqs;
+let currentUser = null;
+let sel = null;
+let sort = { k: "from", d: 1 };
+
+try {
+  const savedItems = JSON.parse(localStorage.getItem("hiram-items-v1"));
+  if (Array.isArray(savedItems) && savedItems.length) {
+    items = savedItems.map(normalizeItem);
+  }
+  const s = JSON.parse(localStorage.getItem("hiram-reqs-v6"));
+  if (Array.isArray(s)) reqs = s.map(r => ({ qty: 1, zone: "Zone 1 - Barangay ABC", ...r }));
+  const sess = JSON.parse(sessionStorage.getItem("hiram-session"));
+  if (sess && (sess.role === "resident" || sess.role === "admin")) currentUser = sess;
+  else if (sess) sessionStorage.removeItem("hiram-session");
+} catch (e) {}
+
+const saveItems = () => { try { localStorage.setItem("hiram-items-v1", JSON.stringify(items)); } catch (e) {} };
+const saveReqs = () => { try { localStorage.setItem("hiram-reqs-v6", JSON.stringify(reqs)); } catch (e) {} };
+const saveSession = () => {
+  try {
+    if (currentUser) sessionStorage.setItem("hiram-session", JSON.stringify(currentUser));
+    else sessionStorage.removeItem("hiram-session");
+  } catch (e) {}
+};
