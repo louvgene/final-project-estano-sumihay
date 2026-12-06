@@ -19,7 +19,7 @@ A mobile-friendly web application accessible from any phone or computer browser 
 Residents browse, search, and filter available barangay equipment and submit borrow requests; barangay staff approve requests and mark borrowed items as returned.
 
 ## Pages
-- Homepage (Borrow Items): Displays the searchable and filterable catalog of barangay equipment with live availability badges and item detail/request modals.
+- Homepage (Borrow Items): Displays the barangay resource items, searchable and filterable catalog of barangay equipment with live availability badges and item detail/request modals.
 - My Request page: Lists the resident's submitted borrow requests along with borrow dates, return dates, and approval statuses.
 - Admin Dashboard page: Shows inventory summary counts (Total Items, Currently Borrowed, Overdue, Pending) and a table for staff to approve requests or mark items returned.
 

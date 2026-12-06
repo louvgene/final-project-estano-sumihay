@@ -1,19 +1,27 @@
-Feature: Dynamic Search and Filter
-US1: As a Barangay Resident, I want to filter resources by availability status, so that only items ready to borrow are displayed for my event or activity.
-US2: As a Barangay Resident, I want to search for resources by name, so that only matching equipment appears.
-US3: As a Barangay Resident, I want to filter resources by category, so that the catalog narrows down to equipment suited for my specific event or activity.
+Feature: Sign In and Account Access
+    US1: As a resident or admin, I want to sign in or sign up so I can access the web app.
+    
+    US2: As a user, I want to switch between the overview page and sign-in screen so I can navigate easily.
+    
+    US3: As a signed-in user, I want to sign out so I can exit or switch accounts.
 
-Feature: Interactive Item Details
-US1: As a Barangay Resident, I want to click on an item  to view its full details, so that I know the item's condition, available quantity, and assigned staff.
-US2: As a Barangay Resident, I want to read the item's borrowing rules, so that I know the terms and requirements before requesting it.
-US3: As a Barangay Resident, I want to click a button in the details view to open the request form, so that the selected item is loaded for borrowing.
+Feature: Browse and Filter Items
+    US1: As a resident, I want to view and search the things that the barangay shares so that I can borrow things.
 
-Feature: Borrow Request Form with Client-Side Validation
-US1: As a Barangay Resident, I want the form to validate my borrow and return dates before submission, so that an invalid reservation schedule cannot be submitted.
-US2: As a Barangay Resident, I want the form to check that required fields and my contact number are properly filled out, so that incomplete requests are blocked before submission.
-US3: As a Barangay Resident, I want to submit the validated borrow request form, so that my reservation is recorded for the available equipment.
+    US2: As a resident, I want to filter items by category and status so I can narrow down the list.
 
-Feature: Admin Dashboard Request Management
-US1: As a Barangay Staff, I want to approve pending borrow requests, so that inventory counts and item statuses stay accurate when equipment is lent out.
-US2: As a Barangay Staff, I want to mark borrowed items as returned, so that inventory counts update and the equipment status changes back to available.
-US3: As a Barangay Staff, I want to view all pending and borrowed requests, so that I have a record of who currently holds the equipment.
+    US3: As a user, I want to switch between light and dark theme so I can read comfortably.
+
+Feature: Borrow Items and Track Requests
+    US1: As a resident, I want to view item details, custodian info, quantity, and borrowing rules so I know how to borrow.
+
+    US2: As a resident, I want to pick a borrow date and return date to send a borrow request so I can reserve an item.
+
+    US3: As a resident, I want to check "My Requests" so I can see if my request is Pending, Approved, Overdue, Returned, or Rejected.
+
+Feature: Admin Requests and Inventory Management
+    US1: As an admin, I want to approve or reject borrow requests so I can control who borrows items.
+
+    US2: As an admin, I want to mark items as returned or delete requests so I can keep records accurate.
+
+    US3: As an admin, I want to change item stock and status so the catalog stays up to date.
