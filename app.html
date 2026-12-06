@@ -91,3 +91,103 @@
 
     </div>
   </section>
+
+    <!-- MAIN APP -->
+  <div id="app-shell" hidden>
+    <header>
+      <div class="bar">
+        <div class="brand-wrap">
+          <a href="index.html" class="brand" style="text-decoration:none">Hiram</a>
+          <span class="brand-sub">Barangay ABC</span>
+        </div>
+        <nav id="nav" aria-label="Main navigation">
+          <button data-v="browse" aria-current="true">Browse Items</button>
+          <button data-v="mine" id="nav-mine" aria-current="false">My Requests</button>
+          <button data-v="admin" id="nav-admin" aria-current="false" hidden>Admin Dashboard</button>
+        </nav>
+        <div class="user-pill" id="user-pill">
+          <span class="uname" id="user-label">Resident</span>
+          <span class="role-tag" id="role-label">Member</span>
+        </div>
+        <button class="btn alt sm" id="switch-account">Sign Out</button>
+        <button class="icon" id="theme" aria-label="Switch light or dark theme" title="Switch light or dark theme">◐</button>
+        <button class="icon" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav">☰</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- VIEW 1: RESOURCE CATALOG (US 2.1, US 2.2) -->
+      <section id="v-browse">
+        <div class="intro">
+          <span class="eyebrow">Barangay ABC Shared Items</span>
+          <h1>Borrow items from the community</h1>
+          <p>Check what is available, read the borrowing rules, and send a request to the person in charge.</p>
+        </div>
+        <div class="filters">
+          <input id="q" type="search" placeholder="Search by item name..." aria-label="Search by item name">
+          <select id="fc" aria-label="Filter by category">
+            <option value="">All Categories</option>
+            <option>Medical</option>
+            <option>Events</option>
+            <option>Tools</option>
+            <option>Sports</option>
+            <option>Emergency</option>
+          </select>
+          <select id="fs" aria-label="Filter by status">
+            <option value="">All Statuses</option>
+            <option>Available</option>
+            <option>Borrowed</option>
+            <option>Under Repair</option>
+          </select>
+        </div>
+        <div class="count" id="count" aria-live="polite"></div>
+        <div class="grid" id="grid"></div>
+      </section>
+
+            <!-- VIEW 2: MY REQUESTS (US 3.3) -->
+      <section id="v-mine" hidden>
+        <div class="intro">
+          <span class="eyebrow">Your List</span>
+          <h1>My Requests</h1>
+          <p>Check the status of the items you asked to borrow (Pending, Approved, Returned, or Rejected).</p>
+        </div>
+        <div id="mine"></div>
+      </section>
+      <!-- VIEW 3: ADMIN DASHBOARD (US 4.1, US 4.2, US 4.3) -->
+      <section id="v-admin" hidden>
+        <div class="intro intro-row">
+          <div>
+            <span class="eyebrow">Admin Dashboard</span>
+            <h1>Manage Requests &amp; Inventory</h1>
+            <p>Approve or reject borrow requests, mark items as returned, and manage equipment stock.</p>
+          </div>
+        </div>
+        <div class="sum" id="sum"></div>
+
+        <h2 style="font-size:1.25rem;margin-bottom:12px">Borrowing Requests</h2>
+        <div class="tw" style="margin-bottom:32px">
+          <table>
+            <thead><tr id="thead"></tr></thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+
+        <h2 style="font-size:1.25rem;margin-bottom:12px">Equipment Inventory &amp; Status</h2>
+        <div class="tw">
+          <table>
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Category</th>
+                <th>Custodian</th>
+                <th>Available Qty</th>
+                <th>Status</th>
+                <th>Inventory Control</th>
+              </tr>
+            </thead>
+            <tbody id="inv-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
