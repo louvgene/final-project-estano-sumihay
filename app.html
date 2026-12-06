@@ -191,3 +191,58 @@
       </section>
     </main>
   </div>
+
+
+    <!-- ITEM DETAILS & BORROW MODAL (US 3.1, US 3.2) -->
+  <dialog id="dlg" aria-labelledby="dt">
+    <div class="mh"><div class="ph" id="dph"></div></div>
+    <div class="mb">
+      <div class="row" style="padding-top:0;margin-top:0">
+        <h2 id="dt"></h2>
+        <span id="dbadge"></span>
+      </div>
+      <p id="dd" style="margin:10px 0 0;color:var(--muted)"></p>
+      <div class="custodian-box" id="dm"></div>
+      <strong class="rules-title">Borrowing Rules</strong>
+      <ul id="dr"></ul>
+
+      <div id="fwrap" hidden>
+        <div class="borrower-banner" id="borrower-banner"></div>
+        <form id="form" novalidate>
+          <div class="quantity-field">
+            <label for="fqty">Number of items</label>
+            <input id="fqty" type="number" min="1" step="1" value="1" required>
+            <div class="hint" id="qhint"></div>
+            <div class="err" id="eq"></div>
+          </div>
+          <div class="two">
+            <div>
+              <label for="fb">Borrow Date</label>
+              <input id="fb" type="date" required>
+              <div class="err" id="eb"></div>
+            </div>
+            <div>
+              <label for="fr">Return Date</label>
+              <input id="fr" type="date" required>
+              <div class="hint" id="rhint">Minimum 3 days after borrow date</div>
+              <div class="err" id="er"></div>
+            </div>
+          </div>
+
+          <div class="acts">
+            <button type="button" class="btn alt" id="back">Cancel</button>
+            <button class="btn">Send Request</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="acts" id="dacts">
+        <button type="button" class="btn alt" id="close">Close</button>
+        <button type="button" class="btn" id="req">Request to Borrow</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
