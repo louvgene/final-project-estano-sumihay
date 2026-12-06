@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hiram — Community Item Lending Portal</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- AUTH GATE (Sample Sign In / Sample Sign Up / Sample Admin) -->
+  <section id="auth-gate" class="auth-screen">
+    <div class="auth-card">
+      <div class="auth-top">
+        <div>
+          <span class="eyebrow">Barangay ABC Lending</span>
+          <h1 class="brand" style="font-size:2rem">
+            <a href="index.html" style="text-decoration:none;color:inherit">Hiram</a>
+          </h1>
+        </div>
+        <button class="icon" id="theme-auth" aria-label="Switch light or dark theme" title="Switch light or dark theme">◐</button>
+      </div>
+
+      <div class="auth-tabs" role="tablist" aria-label="Sample account mode">
+        <button type="button" class="auth-tab" role="tab" id="tab-signin" aria-selected="true">Sign In</button>
+        <button type="button" class="auth-tab" role="tab" id="tab-signup" aria-selected="false">Sign Up</button>
+        <button type="button" class="auth-tab" role="tab" id="tab-admin" aria-selected="false">Admin Sign In</button>
+      </div>
+
+      <!-- Sample Resident Sign In (No Username / Password) -->
+      <form id="signin-form" novalidate>
+        <label for="si-sample">Sample Resident Account</label>
+        <select id="si-sample">
+          <option value="0">Juan Dela Cruz — Zone 1 (09171234567)</option>
+          <option value="1">Maria Lopez — Zone 3 (09181112233)</option>
+        </select>
+
+        <div class="err" id="si-err"></div>
+        <button class="btn" style="width:100%;margin-top:8px">Sample Sign In (Resident)</button>
+
+        <div class="demo-note">
+          <strong>Sample Mode:</strong> No username or password required. Instant sample resident sign-in for testing borrow requests.
+        </div>
+      </form>
+
+      <!-- Sample Resident Sign Up (No Password) -->
+      <form id="signup-form" hidden novalidate>
+        <label for="su-name">Sample Full Name</label>
+        <input id="su-name" autocomplete="name" placeholder="e.g., Maria Santos (or leave blank for sample)">
+
+        <div class="two">
+          <div>
+            <label for="su-zone">Address / Purok</label>
+            <select id="su-zone">
+              <option value="Zone 1 - Barangay ABC">Zone 1 — Barangay ABC</option>
+              <option value="Zone 2 - Barangay ABC">Zone 2 — Barangay ABC</option>
+              <option value="Zone 3 - Barangay ABC">Zone 3 — Barangay ABC</option>
+              <option value="Zone 4 - Barangay ABC">Zone 4 — Barangay ABC</option>
+              <option value="Zone 5 - Barangay ABC">Zone 5 — Barangay ABC</option>
+              <option value="Zone 6 - Barangay ABC">Zone 6 — Barangay ABC</option>
+            </select>
+          </div>
+          <div>
+            <label for="su-phone">Contact Number</label>
+            <input id="su-phone" inputmode="tel" placeholder="09171234567">
+          </div>
+        </div>
+
+        <div class="err" id="su-err"></div>
+        <button class="btn" style="width:100%;margin-top:12px">Sample Sign Up &amp; Enter</button>
+
+        <div class="demo-note">
+          <strong>Sample Mode:</strong> No password needed. Creates a temporary sample resident session right away.
+        </div>
+      </form>
+
+      <!-- Sample Admin Sign In (No Username / Password) -->
+      <form id="admin-login-form" hidden novalidate>
+        <div class="borrower-banner" style="margin-top:0;margin-bottom:12px">
+          <strong>Sample Admin:</strong> Barangay ABC Administrator
+        </div>
+
+        <div class="err" id="alog-err"></div>
+        <button class="btn" style="width:100%;margin-top:4px">Sample Sign In as Admin</button>
+
+        <div class="demo-note">
+          <strong>Sample Mode:</strong> No admin username or password required. Opens the Admin Dashboard immediately.
+        </div>
+      </form>
+
+    </div>
+  </section>
