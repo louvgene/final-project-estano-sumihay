@@ -132,3 +132,46 @@ const saveSession = () => {
     else sessionStorage.removeItem("hiram-session");
   } catch (e) {}
 };
+
+const item = id => items.find(i => i.id === id) || items[0];
+const isOver = r => r.status === "Approved" && r.to < day(0);
+const lbl = r => isOver(r) ? "Overdue" : r.status;
+const bcls = s => "b-" + (s === "Under Repair" ? "Repair" : s);
+const badge = s => `<span class="badge ${bcls(s)}">${s}</span>`;
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function attachImageFallback(container) {
+  container.querySelectorAll("img").forEach(img => {
+    img.addEventListener("error", () => {
+      if (img.dataset.fallbackApplied) return;
+      img.dataset.fallbackApplied = "1";
+      const id = Number(img.dataset.itemId) || 0;
+      const name = img.dataset.itemName || "";
+      const cat = img.dataset.itemCat || "";
+      img.src = makeItemImage(id, name, cat);
+    }, { once: true });
+  });
+}
+
+function toast(m) {
+  const t = document.createElement("div");
+  t.className = "toast";
+  t.textContent = m;
+  t.setAttribute("role", "status");
+  document.body.append(t);
+  setTimeout(() => t.remove(), 3000);
+}
+
+/* Theme (US 2.3) */
+function toggleTheme() {
+  const r = document.documentElement;
+  const dark = r.dataset.theme ? r.dataset.theme === "dark" : matchMedia("(prefers-color-scheme:dark)").matches;
+  r.dataset.theme = dark ? "light" : "dark";
+  try { localStorage.setItem("hiram-theme", r.dataset.theme); } catch (e) {}
+}
+$("#theme").onclick = toggleTheme;
+$("#theme-auth").onclick = toggleTheme;
+try {
+  const t = localStorage.getItem("hiram-theme");
+  if (t) document.documentElement.dataset.theme = t;
+} catch (e) {}
