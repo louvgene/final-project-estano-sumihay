@@ -175,3 +175,45 @@ try {
   const t = localStorage.getItem("hiram-theme");
   if (t) document.documentElement.dataset.theme = t;
 } catch (e) {}
+
+/* Sample Auth Tabs & Forms (No Username / Password) */
+function switchAuthTab(mode) {
+  const map = {
+    signin: ["#tab-signin", "#signin-form"],
+    signup: ["#tab-signup", "#signup-form"],
+    admin: ["#tab-admin", "#admin-login-form"]
+  };
+  Object.entries(map).forEach(([k, [tab, form]]) => {
+    const active = k === mode;
+    $(tab).setAttribute("aria-selected", active);
+    $(form).hidden = !active;
+  });
+  ["#si-err", "#su-err", "#alog-err"].forEach(s => $(s).textContent = "");
+}
+$("#tab-signin").onclick = () => switchAuthTab("signin");
+$("#tab-signup").onclick = () => switchAuthTab("signup");
+$("#tab-admin").onclick = () => switchAuthTab("admin");
+
+$("#signin-form").addEventListener("submit", e => {
+  e.preventDefault();
+  const idx = Number($("#si-sample").value) || 0;
+  const chosen = sampleResidents[idx] || sampleResidents[0];
+  enterApp({ role: "resident", ...chosen });
+  toast(`Signed in as sample resident: ${chosen.name}`);
+});
+
+$("#signup-form").addEventListener("submit", e => {
+  e.preventDefault();
+  const rawName = $("#su-name").value.trim();
+  const name = rawName || "Sample Resident";
+  const zone = $("#su-zone").value || "Zone 1 - Barangay ABC";
+  const phone = $("#su-phone").value.trim() || "09170000000";
+  enterApp({ role: "resident", name, zone, phone });
+  toast(`Sample account active: ${name}`);
+});
+
+$("#admin-login-form").addEventListener("submit", e => {
+  e.preventDefault();
+  enterApp({ role: "admin", name: "Sample Admin", zone: "Barangay ABC Hall", phone: "" });
+  toast("Signed in as Sample Admin.");
+});
