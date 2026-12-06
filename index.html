@@ -1,11 +1,56 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>App Name</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Hiram — Barangay Resource Share</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    
+  <header>
+    <div class="bar">
+      <div class="brand-wrap">
+        <a href="index.html" class="brand" style="text-decoration:none">Hiram</a>
+        <span class="brand-sub">Barangay ABC</span>
+      </div>
+      <div class="act-group">
+        <a href="app.html" class="btn sm" style="text-decoration:none"></a>
+        <button class="icon" id="theme-landing" aria-label="Switch light or dark theme" title="Switch light or dark theme">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-card">
+      <span class="eyebrow">Barangay ABC Shared Resources</span>
+      <h1>Borrow community equipment with transparency and ease.</h1>
+      <p>
+        Hiram connects Barangay ABC residents with shared medical gear, event canopies, maintenance tools,
+        sports equipment, and disaster response supplies—all managed through one simple borrowing portal.
+      </p>
+      <div class="hero-actions">
+        <a href="app.html#signin" class="btn" style="text-decoration:none">Sign In</a>
+        <a href="app.html#signup" class="btn" style="text-decoration:none">Sign Up</a>
+        <a href="app.html#admin" class="btn" style="text-decoration:none">Admin Login</a>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      const r = document.documentElement;
+      try {
+        const saved = localStorage.getItem("hiram-theme");
+        if (saved) r.dataset.theme = saved;
+      } catch (e) {}
+      document.getElementById("theme-landing").onclick = function () {
+        const dark = r.dataset.theme ? r.dataset.theme === "dark" : matchMedia("(prefers-color-scheme:dark)").matches;
+        r.dataset.theme = dark ? "light" : "dark";
+        try { localStorage.setItem("hiram-theme", r.dataset.theme); } catch (e) {}
+      };
+    })();
+  </script>
 </body>
 </html>
