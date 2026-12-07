@@ -280,3 +280,31 @@ function renderGrid() {
 }
 ["#q", "#fc", "#fs"].forEach(s => $(s).addEventListener("input", renderGrid));
 $("#grid").onclick = e => { const c = e.target.closest(".card"); if (c) openItem(+c.dataset.id); };
+/* Modal (US 3.1, US 3.2) */
+function openItem(id) {
+  sel = item(id);
+  $("#dph").innerHTML = `<img src="${sel.img}" alt="${esc(sel.name)}" data-item-id="${sel.id}" data-item-name="${esc(sel.name)}" data-item-cat="${esc(sel.cat)}">`;
+  attachImageFallback($("#dph"));
+  $("#dt").textContent = sel.name;
+  $("#dbadge").innerHTML = badge(sel.status);
+  $("#dd").textContent = sel.desc;
+  $("#dm").innerHTML = `<strong>Custodian:</strong> ${esc(sel.cust)} &nbsp;•&nbsp; <strong>Available:</strong> ${sel.qty}`;
+  $("#dr").innerHTML = sel.rules.map(r => `<li>${esc(r)}</li>`).join("");
+
+  const unavailable = sel.status !== "Available" || sel.qty < 1;
+  const isAdmin = currentUser && currentUser.role === "admin";
+
+  $("#req").hidden = isAdmin;
+  $("#req").disabled = unavailable;
+  $("#req").textContent = "Request to Borrow";
+  $("#req").title = unavailable ? "This item cannot be borrowed right now." : "";
+
+  $("#fwrap").hidden = true;
+  $("#dacts").hidden = false;
+  $("#form").reset();
+  $("#fqty").max = sel.qty;
+  $("#fqty").value = 1;
+  $("#qhint").textContent = `Up to ${sel.qty} available`;
+  clearErr();
+  $("#dlg").showModal();
+}
