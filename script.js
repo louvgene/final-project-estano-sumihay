@@ -261,3 +261,22 @@ $("#burger").onclick = () => {
   const o = $("#nav").classList.toggle("open");
   $("#burger").setAttribute("aria-expanded", o);
 };
+
+/* Browse Items (US 2.1, US 2.2) */
+function renderGrid() {
+  const q = $("#q").value.trim().toLowerCase(), c = $("#fc").value, s = $("#fs").value;
+  const list = items.filter(i => i.name.toLowerCase().includes(q) && (!c || i.cat === c) && (!s || i.status === s));
+  $("#count").textContent = `${list.length} of ${items.length} items`;
+  $("#grid").innerHTML = list.length ? list.map(i => `
+    <button class="card" data-id="${i.id}">
+      <div class="ph"><img src="${i.img}" alt="${esc(i.name)}" data-item-id="${i.id}" data-item-name="${esc(i.name)}" data-item-cat="${esc(i.cat)}"></div>
+      <div class="cb">
+        <div class="meta">${esc(i.cat)}</div>
+        <h3>${esc(i.name)}</h3>
+        <div class="row">${badge(i.status)}<span class="meta">Qty: ${i.qty}</span></div>
+      </div>
+    </button>`).join("") : `<div class="empty" style="grid-column:1/-1">No items match your search. Try another name or clear the filters.</div>`;
+  attachImageFallback($("#grid"));
+}
+["#q", "#fc", "#fs"].forEach(s => $(s).addEventListener("input", renderGrid));
+$("#grid").onclick = e => { const c = e.target.closest(".card"); if (c) openItem(+c.dataset.id); };
