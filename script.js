@@ -353,3 +353,68 @@ $("#fb").addEventListener("change", () => {
   syncReturnBounds(true);
   if ($("#fb").classList.contains("bad") || $("#fr").classList.contains("bad")) validate();
 });
+/* Form Validation (US 3.2) */
+const F = { b: "#fb", r: "#fr", q: "#fqty" };
+function setErr(k, m) {
+  $("#e" + k).textContent = m;
+  $(F[k]).classList.toggle("bad", !!m);
+  $(F[k]).setAttribute("aria-invalid", !!m);
+}
+function clearErr() { Object.keys(F).forEach(k => setErr(k, "")); }
+
+function validate() {
+  clearErr();
+  let ok = true;
+  const bad = (k, m) => { setErr(k, m); ok = false; };
+  const b = $("#fb").value,
+        r = $("#fr").value;
+  const qty = $("#fqty").valueAsNumber;
+
+  if (!b) bad("b", "Pick a borrow date.");
+  else if (b < day(0)) bad("b", "Borrow date cannot be in the past.");
+  if (!r) bad("r", "Pick a return date.");
+  else if (b && r < addDays(b, 3)) bad("r", "Return date must be at least 3 days after the borrow date.");
+  if (!Number.isInteger(qty) || qty < 1) bad("q", "Enter a whole number of items.");
+  else if (qty > sel.qty) bad("q", `Only ${sel.qty} available.`);
+  return ok;
+}
+
+
+$("#form").addEventListener("submit", e => {
+  e.preventDefault();
+  if (!validate() || !currentUser) return;
+  const qty = $("#fqty").valueAsNumber;
+  const phone = currentUser.phone || "";
+  reqs.push({
+    id: Date.now(),
+    item: sel.id,
+    qty,
+    name: currentUser.name,
+    zone: currentUser.zone,
+    phone,
+    from: $("#fb").value,
+    to: $("#fr").value,
+    status: "Pending"
+  });
+  saveReqs();
+  $("#dlg").close();
+  toast(`Request sent for ${qty} × ${sel.name}.`);
+});
+
+Object.values(F).forEach(s => $(s).addEventListener("input", () => { if ($(s).classList.contains("bad")) validate(); }));
+
+/* My Requests (US 3.3) */
+function renderMine() {
+  if (!currentUser || currentUser.role !== "resident") {
+    $("#mine").innerHTML = `<div class="empty">Sign in as a sample resident to view your borrow requests.</div>`;
+    return;
+  }
+  const m = reqs.filter(r => r.name.toLowerCase() === currentUser.name.toLowerCase() && r.zone === currentUser.zone).reverse();
+  $("#mine").innerHTML = m.length ? `
+    <div class="tw">
+      <table>
+        <thead><tr><th>Item</th><th>Qty</th><th>Contact</th><th>Borrow Date</th><th>Return Date</th><th>Status</th></tr></thead>
+        <tbody>${m.map(r => `<tr><td><strong>${esc(item(r.item).name)}</strong></td><td>${r.qty || 1}</td><td>${esc(r.phone || "—")}</td><td>${r.from}</td><td>${r.to}</td><td>${badge(lbl(r))}</td></tr>`).join("")}</tbody>
+      </table>
+    </div>` : `<div class="empty">You have not sent any requests yet. Open an available item and click Request to Borrow.</div>`;
+}

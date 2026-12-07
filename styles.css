@@ -633,3 +633,78 @@ input.bad, select.bad { border-color: var(--err); }
   border: 1px solid var(--line);
   font-size: 0.88rem;
 }
+
+/* Summary & Tables */
+.sum {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  margin: 0 0 24px;
+}
+
+.sum div {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.sum b {
+  display: block;
+  font: 700 2.1rem "Fraunces", Georgia, serif;
+  color: var(--brand);
+  line-height: 1.1;
+  margin-bottom: 4px;
+}
+
+.sum span {
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.tw {
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 760px;
+}
+
+th, td {
+  text-align: left;
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.92rem;
+  white-space: nowrap;
+}
+
+th {
+  background: var(--surface-alt);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+th button {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-weight: 700;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+th button:hover { color: var(--ink); }
+tbody tr:hover { background: color-mix(in srgb, var(--surface-alt) 50%, transparent); }
+tr:last-child td { border-bottom: 0; }
