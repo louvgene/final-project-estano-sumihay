@@ -418,3 +418,61 @@ function renderMine() {
       </table>
     </div>` : `<div class="empty">You have not sent any requests yet. Open an available item and click Request to Borrow.</div>`;
 }
+
+/* Admin Dashboard (US 4.1, US 4.2, US 4.3) */
+const cols = [
+  ["item", "Item"],
+  ["qty", "Qty"],
+  ["name", "Borrower"],
+  ["zone", "Address / Purok"],
+  ["phone", "Contact"],
+  ["from", "Borrow Date"],
+  ["to", "Due Date"],
+  ["status", "Status"]
+];
+const val = (r, k) => k === "item" ? item(r.item).name : k === "status" ? lbl(r) : (r[k] ?? 1);
+
+function renderAdmin() {
+  const borrowed = reqs.filter(r => r.status === "Approved").length;
+  const over = reqs.filter(isOver).length;
+  const pending = reqs.filter(r => r.status === "Pending").length;
+
+  $("#sum").innerHTML = [
+    [items.length, "Total Items"],
+    [borrowed, "Currently Borrowed"],
+    [over, "Overdue"],
+    [pending, "Pending Requests"]
+  ].map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join("");
+
+  $("#thead").innerHTML = cols.map(([k, l]) => `<th aria-sort="${sort.k === k ? (sort.d > 0 ? "ascending" : "descending") : "none"}"><button data-k="${k}">${l}${sort.k === k ? (sort.d > 0 ? " ▲" : " ▼") : ""}</button></th>`).join("") + "<th>Actions</th>";
+
+  const rows = [...reqs].sort((a, b) => {
+    if (sort.k === "qty") return ((a.qty || 1) - (b.qty || 1)) * sort.d;
+    return String(val(a, sort.k)).localeCompare(String(val(b, sort.k))) * sort.d;
+  });
+
+  $("#tbody").innerHTML = rows.length ? rows.map(r => `
+    <tr>
+      <td><strong>${esc(item(r.item).name)}</strong></td>
+      <td>${r.qty || 1}</td>
+      <td>${esc(r.name)}</td>
+      <td>${esc(r.zone || "Zone 1 - Barangay ABC")}</td>
+      <td>${esc(r.phone || "—")}</td>
+      <td>${r.from}</td>
+      <td>${r.to}</td>
+      <td>${badge(lbl(r))}</td>
+      <td>
+        <div class="act-group">
+          ${r.status === "Pending"
+            ? `<button class="btn sm" data-a="ok" data-id="${r.id}">Approve</button>
+               <button class="btn sm danger" data-a="rej" data-id="${r.id}">Reject</button>`
+            : r.status === "Approved"
+            ? `<button class="btn sm alt" data-a="ret" data-id="${r.id}">Mark Returned</button>`
+            : ""}
+          <button class="btn sm danger" data-a="del" data-id="${r.id}" aria-label="Delete request for ${esc(r.name)}">Delete</button>
+        </div>
+      </td>
+    </tr>`).join("") : `<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:28px">No borrow requests found.</td></tr>`;
+
+  renderInventoryTable();
+}
