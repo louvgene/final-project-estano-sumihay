@@ -476,3 +476,33 @@ function renderAdmin() {
 
   renderInventoryTable();
 }
+
+function renderInventoryTable() {
+  $("#inv-tbody").innerHTML = items.map(it => `
+    <tr>
+      <td><strong>${esc(it.name)}</strong></td>
+      <td>${esc(it.cat)}</td>
+      <td>${esc(it.cust)}</td>
+      <td>${it.qty}</td>
+      <td>${badge(it.status)}</td>
+      <td>
+        <div class="act-group">
+          <button class="btn sm alt" data-inv="dec" data-id="${it.id}" ${it.qty <= 0 ? "disabled" : ""}>-1</button>
+          <button class="btn sm alt" data-inv="inc" data-id="${it.id}">+1</button>
+          <select data-inv-status="${it.id}" aria-label="Status for ${esc(it.name)}" style="padding:5px 10px;font-size:0.83rem;width:auto">
+            <option value="Available" ${it.status === "Available" ? "selected" : ""}>Available</option>
+            <option value="Borrowed" ${it.status === "Borrowed" ? "selected" : ""}>Borrowed</option>
+            <option value="Under Repair" ${it.status === "Under Repair" ? "selected" : ""}>Under Repair</option>
+          </select>
+        </div>
+      </td>
+    </tr>
+  `).join("");
+}
+
+$("#thead").onclick = e => {
+  const k = e.target.dataset.k;
+  if (!k) return;
+  sort = { k, d: sort.k === k ? -sort.d : 1 };
+  renderAdmin();
+};
