@@ -543,3 +543,43 @@ $("#tbody").onclick = e => {
   renderGrid();
   renderAdmin();
 };
+
+$("#inv-tbody").onclick = e => {
+  const act = e.target.dataset.inv;
+  if (!act) return;
+  const it = item(+e.target.dataset.id);
+  if (act === "inc") {
+    it.qty += 1;
+    if (it.status === "Borrowed" && it.qty > 0) it.status = "Available";
+  } else if (act === "dec" && it.qty > 0) {
+    it.qty -= 1;
+    if (it.qty === 0 && it.status === "Available") it.status = "Borrowed";
+  }
+  saveItems();
+  renderGrid();
+  renderAdmin();
+  toast(`Updated stock for ${it.name} (${it.qty}).`);
+};
+
+$("#inv-tbody").onchange = e => {
+  const id = e.target.dataset.invStatus;
+  if (!id) return;
+  const it = item(+id);
+  it.status = e.target.value;
+  if (it.status === "Under Repair") it.qty = 0;
+  saveItems();
+  renderGrid();
+  renderAdmin();
+  toast(`Set ${it.name} status to ${it.status}.`);
+};
+
+/* Boot & Hash Routing from index.html */
+const hash = location.hash.replace("#", "");
+if (hash === "signup" || hash === "admin" || hash === "signin") {
+  switchAuthTab(hash);
+}
+if (currentUser) {
+  enterApp(currentUser);
+} else {
+  renderGrid();
+}
