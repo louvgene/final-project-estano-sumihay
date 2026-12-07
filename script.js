@@ -308,3 +308,48 @@ function openItem(id) {
   clearErr();
   $("#dlg").showModal();
 }
+
+
+$("#close").onclick = () => $("#dlg").close();
+$("#req").onclick = () => {
+  if (!currentUser) {
+    $("#dlg").close();
+    $("#switch-account").click();
+    toast("Please use sample Sign In or Sign Up to request an item.");
+    return;
+  }
+  $("#borrower-banner").innerHTML = `<strong>Borrower:</strong> ${esc(currentUser.name)} &nbsp;•&nbsp; <strong>Address/Purok:</strong> ${esc(currentUser.zone)}`;
+  $("#fwrap").hidden = false;
+  $("#dacts").hidden = true;
+  const today = day(0);
+  $("#fb").min = today;
+  $("#fb").value = today;
+  syncReturnBounds(true);
+  $("#fb").focus();
+};
+$("#back").onclick = () => {
+  $("#fwrap").hidden = true;
+  $("#dacts").hidden = false;
+};
+$("#dlg").addEventListener("click", e => { if (e.target === $("#dlg")) $("#dlg").close(); });
+
+/* Return Date Minimum 3 Days After Borrow Date (US 3.2) */
+function syncReturnBounds(autoSet = false) {
+  const b = $("#fb").value;
+  if (!b) {
+    $("#fr").removeAttribute("min");
+    $("#rhint").textContent = "Minimum 3 days after borrow date";
+    return;
+  }
+  const minRet = addDays(b, 3);
+  $("#fr").min = minRet;
+  $("#rhint").textContent = `Earliest return date: ${minRet} (at least 3 days)`;
+  if (autoSet || !$("#fr").value || $("#fr").value < minRet) {
+    $("#fr").value = minRet;
+  }
+}
+
+$("#fb").addEventListener("change", () => {
+  syncReturnBounds(true);
+  if ($("#fb").classList.contains("bad") || $("#fr").classList.contains("bad")) validate();
+});
