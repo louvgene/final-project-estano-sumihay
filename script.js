@@ -217,3 +217,47 @@ $("#admin-login-form").addEventListener("submit", e => {
   enterApp({ role: "admin", name: "Sample Admin", zone: "Barangay ABC Hall", phone: "" });
   toast("Signed in as Sample Admin.");
 });
+
+function enterApp(user) {
+  currentUser = user;
+  saveSession();
+  $("#auth-gate").hidden = true;
+  $("#app-shell").hidden = false;
+
+  const isAdmin = user.role === "admin";
+
+  $("#nav-admin").hidden = !isAdmin;
+  $("#nav-mine").hidden = isAdmin;
+
+  $("#user-label").textContent = user.name;
+  $("#role-label").textContent = isAdmin ? "Admin" : user.zone.replace(" - Barangay ABC", "");
+  $("#switch-account").textContent = "Sign Out";
+
+  show(isAdmin ? "admin" : "browse");
+}
+
+$("#switch-account").onclick = () => {
+  currentUser = null;
+  saveSession();
+  $("#app-shell").hidden = true;
+  $("#auth-gate").hidden = false;
+  switchAuthTab("signin");
+};
+
+/* Navigation */
+function show(v) {
+  ["browse", "mine", "admin"].forEach(x => { $("#v-" + x).hidden = x !== v; });
+  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.v === v));
+  $("#nav").classList.remove("open");
+  $("#burger").setAttribute("aria-expanded", "false");
+  if (v === "browse") renderGrid();
+  if (v === "mine") renderMine();
+  if (v === "admin") renderAdmin();
+  scrollTo(0, 0);
+}
+
+$("#nav").onclick = e => { if (e.target.dataset.v) show(e.target.dataset.v); };
+$("#burger").onclick = () => {
+  const o = $("#nav").classList.toggle("open");
+  $("#burger").setAttribute("aria-expanded", o);
+};
