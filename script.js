@@ -506,3 +506,40 @@ $("#thead").onclick = e => {
   sort = { k, d: sort.k === k ? -sort.d : 1 };
   renderAdmin();
 };
+
+$("#tbody").onclick = e => {
+  const a = e.target.dataset.a;
+  if (!a) return;
+  const idx = reqs.findIndex(x => x.id == e.target.dataset.id);
+  if (idx === -1) return;
+  const r = reqs[idx], it = item(r.item), q = r.qty || 1;
+
+  if (a === "ok") {
+    if (it.qty < q) { toast(`Not enough stock left for ${it.name} (${it.qty} available).`); return; }
+    r.status = "Approved";
+    it.qty -= q;
+    if (it.qty <= 0) { it.qty = 0; it.status = "Borrowed"; }
+    toast(`Approved ${q} × ${it.name} for ${r.name}.`);
+  } else if (a === "rej") {
+    r.status = "Rejected";
+    toast(`Rejected request from ${r.name}.`);
+  } else if (a === "ret") {
+    r.status = "Returned";
+    it.qty += q;
+    if (it.status !== "Under Repair") it.status = "Available";
+    toast(`Marked ${q} × ${it.name} as returned.`);
+  } else if (a === "del") {
+    if (!confirm(`Delete ${r.name}'s request for ${q} × ${it.name}?`)) return;
+    if (r.status === "Approved") {
+      it.qty += q;
+      if (it.status !== "Under Repair") it.status = "Available";
+    }
+    reqs.splice(idx, 1);
+    toast(`Deleted request from ${r.name}.`);
+  }
+
+  saveItems();
+  saveReqs();
+  renderGrid();
+  renderAdmin();
+};
