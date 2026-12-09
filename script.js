@@ -84,15 +84,15 @@ const defaultItems = [
 ];
 
 const seedReqs = [
-  { id: 1, item: 19, qty: 4, name: "Maria Lopez", zone: "Zone 3 - Barangay ABC", phone: "09171234567", from: day(-5), to: day(-1), status: "Approved" },
-  { id: 2, item: 6, qty: 20, name: "Carlo Tan", zone: "Zone 2 - Barangay ABC", phone: "09281234567", from: day(-1), to: day(3), status: "Approved" },
-  { id: 3, item: 7, qty: 1, name: "Josefa Cruz", zone: "Zone 4 - Barangay ABC", phone: "09351234567", from: day(1), to: day(5), status: "Pending" },
-  { id: 4, item: 9, qty: 2, name: "Paolo Reyes", zone: "Zone 1 - Barangay ABC", phone: "09451234567", from: day(-7), to: day(-3), status: "Returned" }
+  { id: 1, item: 19, qty: 4, name: "Maria Lopez", zone: "Zone 3", phone: "09171234567", from: day(-5), to: day(-1), status: "Approved" },
+  { id: 2, item: 6, qty: 20, name: "Carlo Tan", zone: "Zone 2", phone: "09281234567", from: day(-1), to: day(3), status: "Approved" },
+  { id: 3, item: 7, qty: 1, name: "Josefa Cruz", zone: "Zone 4", phone: "09351234567", from: day(1), to: day(5), status: "Pending" },
+  { id: 4, item: 9, qty: 2, name: "Paolo Reyes", zone: "Zone 1", phone: "09451234567", from: day(-7), to: day(-3), status: "Returned" }
 ];
 
 const sampleResidents = [
-  { name: "Juan Dela Cruz", zone: "Zone 1 - Barangay ABC", phone: "09171234567" },
-  { name: "Maria Lopez", zone: "Zone 3 - Barangay ABC", phone: "09181112233" }
+  { name: "Juan Dela Cruz", zone: "Zone 1", phone: "09171234567" },
+  { name: "Maria Lopez", zone: "Zone 3", phone: "09181112233" }
 ];
 
 const normalizeItem = raw => {
@@ -111,6 +111,7 @@ let reqs = seedReqs;
 let currentUser = null;
 let sel = null;
 let sort = { k: "from", d: 1 };
+const shortZone = zone => String(zone).match(/zone\s*\d+/i)?.[0].replace(/\s+/g, " ") || "Resident";
 
 try {
   const savedItems = JSON.parse(localStorage.getItem("hiram-items-v1"));
@@ -118,9 +119,9 @@ try {
     items = savedItems.map(normalizeItem);
   }
   const s = JSON.parse(localStorage.getItem("hiram-reqs-v6"));
-  if (Array.isArray(s)) reqs = s.map(r => ({ qty: 1, zone: "Zone 1 - Barangay ABC", ...r }));
+  if (Array.isArray(s)) reqs = s.map(r => ({ qty: 1, zone: "Zone 1", ...r, zone: shortZone(r.zone) }));
   const sess = JSON.parse(sessionStorage.getItem("hiram-session"));
-  if (sess && (sess.role === "resident" || sess.role === "admin")) currentUser = sess;
+  if (sess && (sess.role === "resident" || sess.role === "admin")) currentUser = sess.role === "resident" ? { ...sess, zone: shortZone(sess.zone) } : sess;
   else if (sess) sessionStorage.removeItem("hiram-session");
 } catch (e) {}
 
@@ -206,7 +207,7 @@ $("#signup-form").addEventListener("submit", e => {
   e.preventDefault();
   const rawName = $("#su-name").value.trim();
   const name = rawName || "Sample Resident";
-  const zone = $("#su-zone").value || "Zone 1 - Barangay ABC";
+  const zone = $("#su-zone").value || "Zone 1";
   const phone = $("#su-phone").value.trim() || "09170000000";
   enterApp({ role: "resident", name, zone, phone });
   toast(`Sample account active: ${name}`);
@@ -214,12 +215,12 @@ $("#signup-form").addEventListener("submit", e => {
 
 $("#admin-login-form").addEventListener("submit", e => {
   e.preventDefault();
-  enterApp({ role: "admin", name: "Sample Admin", zone: "Barangay ABC Hall", phone: "" });
+  enterApp({ role: "admin", name: "Sample Admin", zone: "Barangay Hall", phone: "" });
   toast("Signed in as Sample Admin.");
 });
 
 function enterApp(user) {
-  currentUser = user;
+  currentUser = user.role === "resident" ? { ...user, zone: shortZone(user.zone) } : user;
   saveSession();
   $("#auth-gate").hidden = true;
   $("#app-shell").hidden = false;
@@ -230,7 +231,7 @@ function enterApp(user) {
   $("#nav-mine").hidden = isAdmin;
 
   $("#user-label").textContent = user.name;
-  $("#role-label").textContent = isAdmin ? "Admin" : user.zone.replace(" - Barangay ABC", "");
+  $("#role-label").textContent = isAdmin ? "Admin" : shortZone(user.zone);
   $("#switch-account").textContent = "Sign Out";
 
   show(isAdmin ? "admin" : "browse");
@@ -456,7 +457,7 @@ function renderAdmin() {
       <td><strong>${esc(item(r.item).name)}</strong></td>
       <td>${r.qty || 1}</td>
       <td>${esc(r.name)}</td>
-      <td>${esc(r.zone || "Zone 1 - Barangay ABC")}</td>
+      <td>${esc(shortZone(r.zone))}</td>
       <td>${esc(r.phone || "—")}</td>
       <td>${r.from}</td>
       <td>${r.to}</td>
