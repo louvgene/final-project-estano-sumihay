@@ -75,7 +75,7 @@ Entry 9: [December 6, 2026]
  How I tested it: Signed in as Juan Dela Cruz and Maria Lopez, submitted a new Pending request, and checked Overdue and Approved badge styling in #mine.
  What I learned: Computing derived states like Overdue at render time keeps stored request statuses (Pending, Approved, Returned, Rejected) clean and accurate as dates pass.
 
-Entry 10: [December 6, 2026]
+Entry 10: [December 7, 2026]
  User story: Admin Management — US1: Approve or reject borrow requests
  What I asked: How do I let the admin approve or reject Pending requests and deduct stock only when approved?
  What the AI suggested: Delegating clicks on #tbody for data-a="ok" and data-a="rej", checking it.qty < q before approving, decrementing it.qty, and setting status = "Borrowed" if it.qty <= 0.
@@ -83,7 +83,7 @@ Entry 10: [December 6, 2026]
  How I tested it: Approved a Pending request and verified item quantity decreased in #inv-tbody and #grid, tested a request exceeding stock, and rejected a Pending request.
  What I learned: Guarding state transitions (it.qty < q) before mutating reqs and items prevents inconsistent inventory numbers.
 
-Entry 11: [December 6, 2026]
+Entry 11: [December 7, 2026]
  User story: Admin Management — US2: Mark items as returned or delete requests
  What I asked: How should marking an Approved request as returned or deleting a request update inventory and request records?
  What the AI suggested: Handling data-a="ret" by setting status = "Returned" and adding q back to it.qty, and handling data-a="del" after confirm() while restoring q if the deleted request was Approved.
@@ -91,7 +91,7 @@ Entry 11: [December 6, 2026]
  How I tested it: Marked an approved request as Returned to confirm stock increased, and tested deleting both a non-approved and an Approved request.
  What I learned: Restoring stock on Approved request deletion avoids losing track of borrowed units when cleaning up test or mistaken records.
 
-Entry 12: [December 6, 2026]
+Entry 12: [December 7, 2026]
  User story: Admin Management — US3: Change item stock and status to keep catalog up to date
  What I asked: Show me how to add -1 and +1 stock buttons and a status dropdown in #inv-tbody and save changes to localStorage.
  What the AI suggested: Event listeners on #inv-tbody (onclick for data-inv="inc" | "dec" and onchange for data-inv-status) calling saveItems(), renderGrid(), and renderAdmin().
