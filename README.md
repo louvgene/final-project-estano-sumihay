@@ -28,4 +28,4 @@ Residents browse, search, and filter available barangay equipment and submit bor
 - Trisha C. Sumihay – AI-Assisted Developer
 
 ## Live Link
-<!-- Add your GitHub Pages link once deployed. -->
+[text](https://louvgene.github.io/final-project-estano-sumihay/)
